@@ -13,9 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: ['14', '16', '18', '20']
+        node: ['14', '16', '18', '20', '26.12.1']
     steps:
     - uses: actions/checkout@v3
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
     - name: Setup node ${{ matrix.node }}
       uses: actions/setup-node@v3
       with:
@@ -28,10 +31,13 @@ jobs:
     runs-on: windows-latest
     steps:
     - uses: actions/checkout@v3
-    - name: Setup node 18.x
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Setup node 26.12.1
       uses: actions/setup-node@v3
       with:
-        node-version: 18.x
+        node-version: "26.12.1"
     - name: Install
       run: yarn install
     - name: Build and test
@@ -40,10 +46,13 @@ jobs:
     runs-on: macos-latest
     steps:
     - uses: actions/checkout@v3
-    - name: Setup node 18.x
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Setup node 26.12.1
       uses: actions/setup-node@v3
       with:
-        node-version: 18.x
+        node-version: "26.12.1"
     - name: Install
       run: yarn install
     - name: Build and test
